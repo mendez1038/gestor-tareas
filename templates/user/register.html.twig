@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Registro de Usuario{% endblock %}
+
+{% block body %}
+
+<div class="example-wrapper">
+    <h1>Registro de Usuario</h1>
+    {% if error is defined and error %}
+        <div class="error-message">{{ error }}</div>
+    {% endif %}
+    {{ form_start(form) }}
+    {{ form_widget(form) }}
+    {{ form_end(form) }}
+</div>
+{% endblock %}

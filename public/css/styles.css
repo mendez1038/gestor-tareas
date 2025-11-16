@@ -1,0 +1,633 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+}
+
+  .example-wrapper {
+      margin: 1em auto;
+      max-width: 950px;
+      width: 95%;
+      font: 18px/1.5 sans-serif;
+      text-align: center;
+  }
+
+  .example-wrapper code {
+      background: #F5F5F5;
+      padding: 2px 6px;
+  }
+    .form-group {
+        margin-bottom: 15px;
+    }
+    .form-group label {
+        display: block;
+        margin-bottom: 5px;
+    }
+    .form-group input {
+        width: 100%;
+        padding: 8px;
+        box-sizing: border-box;
+    }
+    .error-message {
+        color: red;
+        font-size: 0.9em;
+        margin-top: 5px;
+    }
+    .submit-button {
+        background-color: #007bff;
+        color: white;
+        padding: 10px 15px;
+        border: none;
+        cursor: pointer;
+    }
+    .submit-button:hover {
+        background-color: #0056b3;
+    }
+    input[type="checkbox"] {
+        width: auto;
+        margin-right: 10px;
+    }
+    .checkbox-label {
+        display: flex;
+        align-items: center;
+    }
+    .success-message {
+        color: green;
+        font-size: 1em;
+        margin-bottom: 15px;
+    }
+    .error-summary {
+        color: red;
+        font-size: 1em;
+        margin-bottom: 15px;
+    }
+    input.error {
+        border: 1px solid red;
+    }
+    .error-list {
+        color: red;
+        font-size: 0.9em;
+        margin-top: 5px;
+        list-style-type: disc;
+        padding-left: 20px;
+    }
+    input[type="submit"] {
+        background-color: #28a745;
+        color: white;
+        padding: 10px 15px;
+        border: none;
+        cursor: pointer;
+    }
+    input[type="submit"]:hover {
+        background-color: #218838;
+    }
+    input[type="email"].error,
+    input[type="password"].error,
+    input[type="text"].error {
+        border: 1px solid red;
+    }
+    .error-messages {
+        color: red;
+        font-size: 0.9em;
+        margin-top: 5px;
+    }
+    .error-messages li {
+        list-style-type: disc;
+        margin-left: 20px;
+    }
+    input.valid {
+        border: 1px solid green;
+    }
+    .valid-message {
+        color: green;
+        font-size: 0.9em;
+        margin-top: 5px;
+    }
+    .valid-messages {
+        color: green;
+        font-size: 0.9em;
+        margin-top: 5px;
+    }
+    .valid-messages li {
+        list-style-type: disc;
+        margin-left: 20px;
+    }
+    input[type="email"].valid,
+    input[type="password"].valid,
+    input[type="text"].valid {
+        border: 1px solid green;
+    }
+    input:focus {
+        outline: none;
+        box-shadow: 0 0 5px rgba(81, 203, 238, 1);
+        border: 1px solid rgba(81, 203, 238, 1);
+    }
+    input[disabled] {
+        background-color: #e9ecef;
+        cursor: not-allowed;
+    }
+    input[readonly] {
+        background-color: #f8f9fa;
+        cursor: default;
+    }
+    input::placeholder {
+        color: #6c757d;
+        opacity: 1;
+    }
+    input:-ms-input-placeholder {
+        color: #6c757d;
+    }
+    input::-ms-input-placeholder {
+        color: #6c757d;
+    }
+    input.error::placeholder {
+        color: red;
+        opacity: 1;
+    }
+    input.valid::placeholder {
+        color: green;
+        opacity: 1;
+    }
+    input[type="submit"]:disabled {
+        background-color: #6c757d;
+        cursor: not-allowed;
+    }
+    .form-header {
+        margin-bottom: 20px;
+    }
+    .form-header h1 {
+        margin: 0;
+        font-size: 2em;
+    }
+    .form-footer {
+        margin-top: 20px;
+        font-size: 0.9em;
+        color: #6c757d;
+    }
+    .form-footer a {
+        color: #007bff;
+        text-decoration: none;
+    }
+    .form-footer a:hover {
+        text-decoration: underline;
+    }
+    .input-icon {
+        position: relative;
+    }
+    .input-icon input {
+        padding-left: 30px;
+    }
+    .input-icon .icon {
+        position: absolute;
+        left: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 1.2em;
+        color: #6c757d;
+    }
+    .input-icon input.error + .icon {
+        color: red;
+    }
+    .input-icon input.valid + .icon {
+        color: green;
+    }
+    form div label, form div input{
+        width: 50%;
+        margin: 0 auto;
+    }
+    form div{
+        margin-bottom: 10px;
+    }
+    form label{
+        font-weight: bold;
+        margin-right: 10px;
+    }
+    .checkbox-group{
+        display: flex;
+        align-items: center;
+    }
+    .checkbox-group label{
+        margin-left: 5px;
+        font-weight: normal;
+    }
+    form input{
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+        display: block;
+    }
+    button{
+        padding: 10px 15px;
+        background-color: #28a745;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+    button:hover{
+        background-color: #218838;
+    }
+    .form-error{
+        color: red;
+        font-size: 0.9em;
+        margin-top: 5px;
+    }
+    .form-success{
+        color: green;
+        font-size: 0.9em;
+        margin-top: 5px;
+    }
+/* --- Estilos para tarjetas de tareas --- */
+.task-card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: box-shadow 0.2s;
+}
+.task-card:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+.task-title {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #007bff;
+    margin-bottom: 8px;
+}
+.task-meta {
+    font-size: 0.95em;
+    color: #6c757d;
+    margin-bottom: 10px;
+}
+.task-user {
+    font-size: 1em;
+    color: #28a745;
+    font-weight: bold;
+}
+.task-content {
+    margin-top: 10px;
+    font-size: 1em;
+    color: #343a40;
+}
+.task-footer {
+    margin-top: 15px;
+    font-size: 0.9em;
+    color: #888;
+    display: flex;
+    justify-content: space-between;
+}
+/* --- Botón de acción --- */
+.btn-action {
+    background: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.btn-action:hover {
+    background: #0056b3;
+}
+/* --- Mensajes --- */
+.success-message {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    border-radius: 4px;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+.error-message {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    border-radius: 4px;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+/* --- Responsive --- */
+@media (max-width: 600px) {
+    .task-card {
+        padding: 12px;
+    }
+    .task-title {
+        font-size: 1.1em;
+    }
+}
+
+.header{
+    background-color: #343a40;
+    color: white;
+    padding: 10px 0;
+    text-align: center;
+
+}
+.header h1{
+    margin: 20px;
+    font-size: 1.5em;
+}
+
+.header a{
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+.header a:hover{
+    text-decoration: underline;
+}
+.footer{
+    background-color: #f8f9fa;
+    color: #6c757d;
+    padding: 10px 0;
+    text-align: center;
+    margin-top: 20px;
+}
+.footer p{
+    margin: 0;
+    font-size: 0.9em;
+}
+.header ul{
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+}
+.header ul li{
+    margin: 0 10px;
+}
+.header ul li a{
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+.header ul li a:hover{
+    text-decoration: underline;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+table, th, td {
+    border: 1px solid #ddd;
+}
+th, td {
+    padding: 8px;
+    text-align: left;
+}
+th {
+    background-color: #f2f2f2;
+}
+tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+tr:hover {
+    background-color: #f1f1f1;
+}
+.status-completed {
+    color: green;
+    font-weight: bold;
+}
+.status-pending {
+    color: orange;
+    font-weight: bold;
+}
+.status-overdue {
+    color: red;
+    font-weight: bold;
+}
+.button {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+.button:hover {
+    background-color: #0056b3;
+}
+/* Estilos para formularios de tarea */
+.form-container {                                           
+    background-color: #fff;                                  
+    padding: 20px;                                          
+    border-radius: 8px;                                    
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);                 
+    max-width: 600px;                                      
+    margin: 0 auto 20px auto;                              
+}
+.form-container h2 {                                      
+    margin-top: 0;                                         
+    color: #343a40;                                       
+}
+.form-group {                                             
+    margin-bottom: 15px;                                  
+}
+.form-group label {                                       
+    display: block;                                       
+    margin-bottom: 5px;                                  
+    font-weight: bold;                                   
+}
+.form-group input,                                      
+.form-group select,
+.form-group textarea {                                  
+    width: 100%;                                         
+    padding: 8px;                                        
+    box-sizing: border-box;                             
+    border: 1px solid #ccc;                             
+    border-radius: 4px;                                 
+}
+.form-group input:focus,                             
+.form-group select:focus,
+.form-group textarea:focus {                                  
+    border-color: #007bff;                             
+    outline: none;                                     
+}
+.submit-button {                                         
+    background-color: #28a745;                            
+    color: white;                                        
+    padding: 10px 15px;                                 
+    border: none;                                       
+    border-radius: 4px;                                 
+    cursor: pointer;                                    
+}
+.submit-button:hover {                                   
+    background-color: #218838;                            
+}
+.cancel-button {                                         
+    background-color: #6c757d;                            
+    color: white;                                        
+    padding: 10px 15px;                                 
+    border: none;                                       
+    border-radius: 4px;                                 
+    cursor: pointer;                                    
+    margin-left: 10px;                                  
+}
+.cancel-button:hover {                                   
+    background-color: #5a6268;                            
+}
+.error-message {                                         
+    color: red;                                          
+    font-size: 0.9em;                                   
+    margin-top: 5px;                                    
+}
+.success-message {                                       
+    color: green;                                        
+    font-size: 0.9em;                                   
+    margin-top: 5px;                                    
+}
+/* Estilos para la vista de lista de tareas */
+.task-list {                                              
+    list-style: none;                                     
+    padding: 0;                                           
+}
+.task-list li {                                           
+    background-color: #fff;                                
+    padding: 15px;                                       
+    border-radius: 8px;                                  
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);               
+    margin-bottom: 10px;                                 
+    display: flex;                                       
+    justify-content: space-between;                      
+    align-items: center;                                 
+}
+.task-list li .task-info {                               
+    flex-grow: 1;                                         
+}
+.task-list li .task-actions {                            
+    margin-left: 15px;                                   
+}
+.task-list li.completed {                                 
+    border-left: 5px solid #28a745;                       
+}
+.task-list li.pending {                                   
+    border-left: 5px solid #ffc107;                       
+}
+.task-list li.overdue {                                   
+    border-left: 5px solid #dc3545;                       
+}
+.button-edit {                                           
+    background-color: #007bff;                            
+    color: white;                                        
+    padding: 8px 12px;                                  
+    border: none;                                       
+    border-radius: 4px;                                 
+    cursor: pointer;                                    
+    margin-right: 5px;                                  
+}
+.button-edit:hover {                                     
+    background-color: #0056b3;                            
+}
+.button-delete {                                         
+    background-color: #dc3545;                            
+    color: white;                                        
+    padding: 8px 12px;                                  
+    border: none;                                       
+    border-radius: 4px;                                 
+    cursor: pointer;                                    
+}
+.button-delete:hover {                                   
+    background-color: #c82333;                            
+}
+.actions a{
+    text-decoration: none;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    margin-right: 5px;
+    background: black;
+}
+
+.form-control{
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+.form-control:focus{
+    border-color: #007bff;
+    outline: none;
+}
+.form-label{
+    font-weight: bold;
+    margin-bottom: 5px;
+    display: block;
+}
+.form-submit{
+    background-color: #28a745;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.form-submit:hover{
+    background-color: #218838;
+}
+.form-error{
+    color: red;
+    font-size: 0.9em;
+    margin-top: 5px;
+}
+.form-success{
+    color: green;
+    font-size: 0.9em;
+    margin-top: 5px;
+}
+.form-textarea{
+    width: 100%;
+    height: 100px;
+    padding: 8px;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+.form-textarea:focus{
+    border-color: #007bff;
+    outline: none;
+}
+select.form-control{
+    display: block;
+    width: 10%;
+    padding: 8px;
+    box-sizing: border-box;
+    margin: 0 auto 10px auto;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+select.form-control:focus{
+    border-color: #007bff;
+    outline: none;
+}
+.form-header{
+    margin-bottom: 20px;
+}
+.form-header h2{
+    margin: 0;
+    font-size: 1.5em;
+}
+.form-footer{
+    margin-top: 20px;
+    font-size: 0.9em;
+    color: #6c757d;
+}
+.form-footer a{
+    color: #007bff;
+    text-decoration: none;
+}
+.form-footer a:hover{
+    text-decoration: underline;
+}
+

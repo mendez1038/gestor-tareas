@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+{% block title %}Todas las Tareas{% endblock %}
+{% block body %}
+<div class="example-wrapper">
+    <h2>Todas las Tareas</h2>
+    {% if tasks is empty %}
+        <p>No hay tareas registradas.</p>
+    {% else %}
+    <div class="task-list">
+        {% for task in tasks %}
+        <div class="task-card">
+            <div class="task-title">{{ task.getTitle() }}</div>
+            <div class="task-meta">Prioridad: {% if task.getPriority() == 'high' %}
+                            Alta
+                        {% elseif task.getPriority() == 'medium' %}
+                            Media
+                        {% else %}
+                            Baja
+                        {% endif %} | Horas: {{ task.getHours() }}</div>
+            {% if task.getUser() %}
+                <div class="task-user">Asignada a: {{ task.getUser().getName() }} {{ task.getUser().getSurname() }}</div>
+            {% else %}
+                <div class="task-user">Sin usuario asignado</div>
+            {% endif %}
+            <div class="task-content">{{ task.getContent() }}</div>
+            <div class="task-footer">Creada: {{ task.getCreatedAt()|date('d/m/Y H:i') }}</div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

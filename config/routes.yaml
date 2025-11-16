@@ -1,0 +1,38 @@
+controllers:
+  resource: ../src/Controller/
+  type: attribute
+
+tasks:
+  path: /
+  controller: App\Controller\TaskController::index
+
+register:
+  path: /registro
+  controller: App\Controller\UserController::register
+
+login:
+  path: /login
+  controller: App\Controller\UserController::login
+
+logout:
+  path: /logout
+
+task_detail:
+  path: /tarea/{id}
+  controller: App\Controller\TaskController::detail
+
+create_task:
+  path: /crear-tarea
+  controller: App\Controller\TaskController::create
+
+user_tasks:
+  path: /mis-tareas
+  controller: App\Controller\TaskController::userTasks
+
+edit_task:
+  path: /editar-tarea/{id}
+  controller: App\Controller\TaskController::edit
+
+delete_task:
+  path: /borrar-tarea/{id}
+  controller: App\Controller\TaskController::delete

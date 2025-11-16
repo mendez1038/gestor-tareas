@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{task.getTitle()}}{% endblock %}
+{% block body %}
+<div class="example-wrapper">
+    <h2 class="task-title">{{task.getTitle()}}</h2>
+    <p class="task-content"><strong>Descripción:</strong> {{task.getContent()}}</p>
+    <p class="task-content"><strong>Prioridad:</strong>
+        {% if task.getPriority() == 'high' %}
+            Alta
+        {% elseif task.getPriority() == 'medium' %}
+            Media
+        {% else %}
+            Baja
+        {% endif %}</p>
+    <p class="task-content"><strong>Horas Estimadas:</strong> {{task.getHours()}}</p>
+    <p class="task-content"><strong>Fecha de Creación:</strong> {{task.getCreatedAt()|date('d/m/Y H:i')}}</p>
+    <p class="task-user"><strong>Asignada a:</strong> {{task.getUser().getName()}} {{task.getUser().getSurname()}}</p>
+</div>
+{% endblock %}
