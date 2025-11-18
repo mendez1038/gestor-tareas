@@ -6,36 +6,43 @@
     {% if tasks is empty %}
         <p>No hay tareas registradas.</p>
     {% else %}
-    <table>
-        <tr>
-            <th>Tarea</th>
-            <th>Prioridad</th>
-            <th>Horas</th>
-            <th>Asignada a</th>
-            <th>Acciones</th>
-        </tr>
+    <div class="task-list">
         {% for task in tasks %}
-                <tr>
-                    <td>{{ task.getTitle() }}</td>
-                    <td>
-                        {% if task.getPriority() == 'high' %}
-                            Alta
-                        {% elseif task.getPriority() == 'medium' %}
-                            Media
-                        {% else %}
-                            Baja
-                        {% endif %}
-                    </td>
-                    <td>{{ task.getHours() }}</td>
-                    <td>{{ task.getUser().getName() }} {{ task.getUser().getSurname() }}</td>
-                    <td class="actions">
-                        <a href="{{ path('task_detail', {'id': task.getId()}) }}">Ver</a> |
-                        <a href="{{ path('edit_task', {'id': task.getId()}) }}">Editar</a> |
-                        <a href="{{ path('delete_task', {'id': task.getId()}) }}">Borrar</a>
-                    </td>
-                </tr>
-                {% endfor %}
-            </table>
+        <div class="task-card">
+            <div class="task-title">{{ task.getTitle() }}</div>
+            <div class="task-meta">
+                Prioridad: {% if task.getPriority() == 'high' %}
+                    Alta
+                {% elseif task.getPriority() == 'medium' %}
+                    Media
+                {% else %}
+                    Baja
+                {% endif %} | Horas: {{ task.getHours() }} | 
+                Estado: <span class="task-status status-{{ task.getStatus() }}">
+                    {% if task.getStatus() == 'sin_empezar' %}
+                        Sin empezar
+                    {% elseif task.getStatus() == 'haciendo' %}
+                        Haciendo
+                    {% elseif task.getStatus() == 'terminada' %}
+                        Terminada
+                    {% else %}
+                        Sin estado
+                    {% endif %}
+                </span>
+            </div>
+            <div class="task-user">Asignada a: {{ task.getUser().getName() }} {{ task.getUser().getSurname() }}</div>
+            <div class="task-content">{{ task.getContent() }}</div>
+            <div class="task-footer">
+                <span>Creada: {{ task.getCreatedAt()|date('d/m/Y H:i') }}</span>
+                <div class="task-actions">
+                    <a href="{{ path('task_detail', {'id': task.getId()}) }}" class="btn-action btn-view">Ver</a>
+                    <a href="{{ path('edit_task', {'id': task.getId()}) }}" class="btn-action btn-edit">Editar</a>
+                    <a href="{{ path('delete_task', {'id': task.getId()}) }}" class="btn-action btn-delete">Borrar</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
     {% endif %}
 </div>
 {% endblock %}

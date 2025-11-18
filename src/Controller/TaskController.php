@@ -46,6 +46,11 @@ final class TaskController extends AbstractController
             $task->setUser($this->getUser());
             $task->setCreatedAt(new \DateTime());
 
+            // Establecer estado por defecto si no se seleccionó ninguno
+            if (!$task->getStatus()) {
+                $task->setStatus('sin_empezar');
+            }
+
             $em->persist($task);
             $em->flush();
 

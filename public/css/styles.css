@@ -17,6 +17,9 @@ body {
       background: #F5F5F5;
       padding: 2px 6px;
   }
+  .example-wrapper h2 {
+   color: #343a40;
+  }
     .form-group {
         margin-bottom: 15px;
     }
@@ -264,7 +267,7 @@ body {
 }
 .task-user {
     font-size: 1em;
-    color: #28a745;
+    color: #343a40;
     font-weight: bold;
 }
 .task-content {
@@ -629,5 +632,358 @@ select.form-control:focus{
 }
 .form-footer a:hover{
     text-decoration: underline;
+}
+
+/* --- Estilos para estados de tareas --- */
+.task-status {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.9em;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.status-sin_empezar {
+    background-color: #ffc107;
+    color: #000;
+}
+
+.status-haciendo {
+    background-color: #007bff;
+    color: #fff;
+}
+
+.status-terminada {
+    background-color: #28a745;
+    color: #fff;
+}
+
+/* --- Estilos para botones de acción en tarjetas --- */
+.task-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-action {
+    padding: 6px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.9em;
+    font-weight: 500;
+    transition: all 0.2s;
+    display: inline-block;
+}
+
+.btn-view {
+    background-color: #17a2b8;
+    color: #fff;
+}
+
+.btn-view:hover {
+    background-color: #138496;
+}
+
+.btn-edit {
+    background-color: #ffc107;
+    color: #000;
+}
+
+.btn-edit:hover {
+    background-color: #e0a800;
+}
+
+.btn-delete {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.btn-delete:hover {
+    background-color: #c82333;
+}
+
+.task-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* --- Estilos para vista de detalle de tarea --- */
+.task-detail-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    padding: 30px;
+    margin: 20px auto;
+    max-width: 800px;
+}
+
+.task-detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #f0f0f0;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.task-detail-title {
+    font-size: 2em;
+    margin: 0;
+    color: #007bff;
+    flex: 1;
+}
+
+.task-detail-body {
+    margin-bottom: 25px;
+}
+
+.task-detail-section {
+    margin-bottom: 20px;
+}
+
+.task-detail-section h3 {
+    font-size: 1.2em;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.task-detail-section p {
+    font-size: 1em;
+    color: #555;
+    line-height: 1.6;
+}
+
+.task-detail-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.info-item {
+    background: #f8f9fa;
+    padding: 12px 15px;
+    border-radius: 6px;
+    border-left: 4px solid #007bff;
+}
+
+.info-label {
+    font-weight: bold;
+    color: #333;
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.9em;
+}
+
+.info-value {
+    color: #555;
+    font-size: 1em;
+}
+
+.priority-high {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+.priority-medium {
+    color: #ffc107;
+    font-weight: bold;
+}
+
+.priority-low {
+    color: #28a745;
+    font-weight: bold;
+}
+
+.task-detail-footer {
+    display: flex;
+    gap: 10px;
+    padding-top: 20px;
+    border-top: 2px solid #f0f0f0;
+    flex-wrap: wrap;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: #fff;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+@media (max-width: 600px) {
+    .task-detail-card {
+        padding: 20px;
+    }
+    
+    .task-detail-title {
+        font-size: 1.5em;
+    }
+    
+    .task-detail-info {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- Estilos para formulario de tareas --- */
+.form-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    padding: 30px;
+    margin: 20px auto;
+    max-width: 700px;
+}
+
+.form-card-header {
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.form-card-header h1 {
+    font-size: 2em;
+    margin: 0 0 10px 0;
+    color: #007bff;
+}
+
+.form-subtitle {
+    color: #6c757d;
+    font-size: 1em;
+    margin: 0;
+}
+
+.form-card-body {
+    margin-bottom: 20px;
+}
+
+.task-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.form-group-full {
+    grid-column: 1 / -1;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-label {
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 8px;
+    font-size: 0.95em;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 1em;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 100px;
+    font-family: inherit;
+}
+
+.form-select {
+    cursor: pointer;
+    background-color: #fff;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    padding-top: 20px;
+    border-top: 2px solid #f0f0f0;
+    flex-wrap: wrap;
+}
+
+.btn-submit {
+    background-color: #28a745;
+    color: #fff;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-submit:hover {
+    background-color: #218838;
+}
+
+.btn-cancel {
+    background-color: #6c757d;
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 1em;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s;
+    display: inline-block;
+}
+
+.btn-cancel:hover {
+    background-color: #5a6268;
+}
+
+ul.form-errors {
+    list-style: none;
+    padding: 0;
+    margin: 5px 0 0 0;
+}
+
+ul.form-errors li {
+    color: #dc3545;
+    font-size: 0.9em;
+    margin-top: 5px;
+}
+
+@media (max-width: 600px) {
+    .form-card {
+        padding: 20px;
+    }
+    
+    .form-card-header h1 {
+        font-size: 1.5em;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
 }
 

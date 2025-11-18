@@ -28,6 +28,10 @@ class Task
 
     #[ORM\Column(type: "datetime", nullable: true)]
     private $createdAt;
+
+    #[ORM\Column(type: "string", length: 50, nullable: true)]
+    private $status;
+
     #[ORM\ManyToOne(targetEntity: User::class, inversedBy: "tasks")]
     #[ORM\JoinColumn(name: "user_id", referencedColumnName: "id", nullable: false)]
     private $user;
@@ -88,6 +92,17 @@ class Task
     public function setUser(?User $user): self
     {
         $this->user = $user;
+        return $this;
+    }
+
+    public function getStatus()
+    {
+        return $this->status;
+    }
+
+    public function setStatus($status): self
+    {
+        $this->status = $status;
         return $this;
     }
 }

@@ -3,9 +3,11 @@
 Este proyecto es una aplicación web para la gestión de tareas desarrollada con Symfony.
 
 ## Características
+
 - Registro y autenticación de usuarios
 - Creación, edición y eliminación de tareas
 - Asignación de tareas a usuarios
+- **Gestión de estados de tareas** (Sin empezar, Haciendo, Terminada)
 - Listado de tareas por usuario
 - Interfaz moderna con estilos personalizados
 

@@ -35,6 +35,16 @@ class taskType extends AbstractType
                 'label' => 'Horas Estimadas',
                 'attr' => ['class' => 'form-control']
             ])
+            ->add('status', ChoiceType::class, [
+                'label' => 'Estado',
+                'choices' => [
+                    'Sin empezar' => 'sin_empezar',
+                    'Haciendo' => 'haciendo',
+                    'Terminada' => 'terminada',
+                ],
+                'attr' => ['class' => 'form-control'],
+                'required' => false
+            ])
             ->add('submit', SubmitType::class, [
                 'label' => 'Registrar',
                 'attr' => ['class' => 'btn btn-primary mt-3']

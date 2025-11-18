@@ -2,18 +2,68 @@
 {% block title %}{{task.getTitle()}}{% endblock %}
 {% block body %}
 <div class="example-wrapper">
-    <h2 class="task-title">{{task.getTitle()}}</h2>
-    <p class="task-content"><strong>Descripción:</strong> {{task.getContent()}}</p>
-    <p class="task-content"><strong>Prioridad:</strong>
-        {% if task.getPriority() == 'high' %}
-            Alta
-        {% elseif task.getPriority() == 'medium' %}
-            Media
-        {% else %}
-            Baja
-        {% endif %}</p>
-    <p class="task-content"><strong>Horas Estimadas:</strong> {{task.getHours()}}</p>
-    <p class="task-content"><strong>Fecha de Creación:</strong> {{task.getCreatedAt()|date('d/m/Y H:i')}}</p>
-    <p class="task-user"><strong>Asignada a:</strong> {{task.getUser().getName()}} {{task.getUser().getSurname()}}</p>
+    <div class="task-detail-card">
+        <div class="task-detail-header">
+            <h1 class="task-detail-title">{{task.getTitle()}}</h1>
+        </div>
+
+        <div class="task-detail-body">
+            <div class="task-detail-section">
+                <h3>Descripción</h3>
+                <p>{{task.getContent()}}</p>
+            </div>
+
+            <div class="task-detail-info">
+                <div class="info-item">
+                    <span class="info-label">Prioridad:</span>
+                    <span class="info-value priority-{{ task.getPriority() }}">
+                        {% if task.getPriority() == 'high' %}
+                            Alta
+                        {% elseif task.getPriority() == 'medium' %}
+                            Media
+                        {% else %}
+                            Baja
+                        {% endif %}
+                    </span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">Estado:</span>
+                    <span class="task-status status-{{ task.getStatus() }}">
+                        {% if task.getStatus() == 'sin_empezar' %}
+                            Sin empezar
+                        {% elseif task.getStatus() == 'haciendo' %}
+                            Haciendo
+                        {% elseif task.getStatus() == 'terminada' %}
+                            Terminada
+                        {% else %}
+                            Sin estado
+                        {% endif %}
+                    </span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">Horas Estimadas:</span>
+                    <span class="info-value">{{task.getHours()}} horas</span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">Fecha de Creación:</span>
+                    <span class="info-value">{{task.getCreatedAt()|date('d/m/Y H:i')}}</span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">Asignada a:</span>
+                    <span class="info-value">{{task.getUser().getName()}} {{task.getUser().getSurname()}}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="task-detail-footer">
+            <a href="{{ path('edit_task', {'id': task.getId()}) }}" class="btn-action btn-edit">Editar Tarea</a>
+            <a href="{{ path('delete_task', {'id': task.getId()}) }}" class="btn-action btn-delete" onclick="return confirm('¿Estás seguro de que quieres eliminar esta tarea?')">Eliminar Tarea</a>
+            <a href="{{ path('tasks') }}" class="btn-action btn-secondary">Volver al Listado</a>
+        </div>
+    </div>
 </div>
 {% endblock %}

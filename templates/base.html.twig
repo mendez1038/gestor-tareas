@@ -21,7 +21,7 @@
         <ul>
             <li><a href="{{ path('tasks') }}">Inicio</a></li> |
             {% if app.user %}
-                <li><a href="{{ path('user_tasks') }}">Listado de Tareas</a></li> |
+                <li><a href="{{ path('user_tasks') }}">Mis Tareas</a></li> |
                 <li><a href="{{ path('create_task') }}">Crear Tarea</a></li> |
                 <li> {{ app.user.email }}</li> |
                 <li><a href="{{ path('logout') }}">Cerrar Sesión</a></li> 
